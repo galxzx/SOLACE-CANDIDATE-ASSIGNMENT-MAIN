@@ -72,7 +72,7 @@ export default function Home() {
       <header className="border-b border-gray-200 bg-white">
         <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#4d65ff]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-solace-primary">
               <svg
                 className="h-6 w-6 text-white"
                 fill="none"
@@ -93,7 +93,7 @@ export default function Home() {
       </header>
 
       {/* Hero Section */}
-      <section className="bg-[#4d65ff] py-20">
+      <section className="bg-solace-primary py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl md:text-6xl">
@@ -140,7 +140,7 @@ export default function Home() {
               <h2 className="text-xl font-semibold text-gray-900">
                 {isLoading ? (
                   <span className="flex items-center gap-2">
-                    <svg className="h-5 w-5 animate-spin text-[#4d65ff]" viewBox="0 0 24 24">
+                    <svg className="h-5 w-5 animate-spin text-solace-primary" viewBox="0 0 24 24">
                       <circle
                         className="opacity-25"
                         cx="12"

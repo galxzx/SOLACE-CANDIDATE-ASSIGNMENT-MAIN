@@ -79,14 +79,14 @@ export default function Search({
             autoComplete={autoComplete}
             aria-describedby={ariaDescribedBy}
             aria-busy={isLoading}
-            className="w-full rounded-xl border-0 bg-white py-4 pl-12 pr-4 text-gray-900 shadow-lg ring-1 ring-inset ring-gray-200 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-[#4d65ff] disabled:cursor-not-allowed disabled:bg-gray-50 disabled:text-gray-500 sm:text-sm sm:leading-6"
+            className="w-full rounded-xl border-0 bg-white py-4 pl-12 pr-4 text-gray-900 shadow-lg ring-1 ring-inset ring-gray-200 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-solace-accent disabled:cursor-not-allowed disabled:bg-gray-50 disabled:text-gray-500 sm:text-sm sm:leading-6"
           />
         </div>
         <button
           type="submit"
           disabled={isDisabled}
           aria-busy={isLoading}
-          className="rounded-xl bg-[#4d65ff] px-8 py-4 text-sm font-semibold text-white shadow-lg transition-all hover:bg-[#3d4fcc] focus:outline-none focus:ring-2 focus:ring-[#4d65ff] focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+          className="rounded-xl bg-white px-8 py-4 text-sm font-semibold text-solace-primary shadow-lg transition-all duration-200 hover:scale-105 hover:bg-solace-lighter hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-solace-primary disabled:cursor-not-allowed disabled:opacity-60"
         >
           {isLoading ? (
             <span className="flex items-center gap-2">

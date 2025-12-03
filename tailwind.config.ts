@@ -8,6 +8,14 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      colors: {
+        solace: {
+          primary: "#275b4e",
+          accent: "#347866",
+          light: "#3d8b7a",
+          lighter: "#e8f5f2",
+        },
+      },
       backgroundImage: {
         "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
         "gradient-conic":

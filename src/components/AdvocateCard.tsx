@@ -33,7 +33,7 @@ export default function AdvocateCard({ advocateData }: AdvocateCardProps) {
   return (
     <article className="group relative overflow-hidden rounded-2xl bg-white p-6 shadow-lg ring-1 ring-gray-100 transition-all hover:shadow-xl">
       {/* Accent bar */}
-      <div className="absolute left-0 top-0 h-1 w-full bg-gradient-to-r from-[#4d65ff] to-[#7b8cff]" />
+      <div className="absolute left-0 top-0 h-1 w-full bg-gradient-to-r from-solace-primary to-solace-accent" />
 
       {/* Header */}
       <div className="mb-5 flex items-start justify-between">
@@ -41,11 +41,11 @@ export default function AdvocateCard({ advocateData }: AdvocateCardProps) {
           <h3 className="text-xl font-semibold text-gray-900">
             {firstName} {lastName}
           </h3>
-          <p className="mt-1 text-sm font-medium text-[#4d65ff]">{degree}</p>
+          <p className="mt-1 text-sm font-medium text-solace-accent">{degree}</p>
         </div>
-        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#4d65ff]/10">
+        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-solace-lighter">
           <svg
-            className="h-6 w-6 text-[#4d65ff]"
+            className="h-6 w-6 text-solace-primary"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"

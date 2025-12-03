@@ -55,7 +55,7 @@ export default function SpecialtyFilter({
             Clear All
           </button>
           {selectedSpecialties.length > 0 && (
-            <span className="ml-auto rounded-full bg-[#4d65ff]/10 px-3 py-1 text-xs font-medium text-[#4d65ff]">
+            <span className="ml-auto rounded-full bg-solace-lighter px-3 py-1 text-xs font-medium text-solace-primary">
               {selectedSpecialties.length} selected
             </span>
           )}
@@ -76,7 +76,7 @@ export default function SpecialtyFilter({
                 value={specialty}
                 checked={selectedSpecialties.includes(specialty)}
                 onChange={handleCheckboxChange}
-                className="mt-0.5 h-4 w-4 flex-shrink-0 rounded border-gray-300 text-[#4d65ff] focus:ring-2 focus:ring-[#4d65ff] focus:ring-offset-0"
+                className="mt-0.5 h-4 w-4 flex-shrink-0 rounded border-gray-300 text-solace-primary focus:ring-2 focus:ring-solace-accent focus:ring-offset-0"
               />
               <span>{specialty}</span>
             </label>
