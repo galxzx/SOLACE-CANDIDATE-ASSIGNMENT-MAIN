@@ -4,7 +4,17 @@ import { ChangeEvent, FormEvent, useEffect, useState } from "react";
 import Search from "@/components/Search";
 import SpecialtyFilter from "@/components/SpecialtyFilter";
 import AdvocateGrid from "@/components/AdvocateGrid";
+import Pagination from "@/components/Pagination";
 import { specialtyNames } from "@/db/seed/advocates";
+
+interface PaginationData {
+  page: number;
+  limit: number;
+  total: number;
+  totalPages: number;
+  hasNextPage: boolean;
+  hasPrevPage: boolean;
+}
 
 export default function Home() {
   const [advocates, setAdvocates] = useState([]);
@@ -12,8 +22,14 @@ export default function Home() {
   const [selectedSpecialties, setSelectedSpecialties] = useState<string[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [pagination, setPagination] = useState<PaginationData | null>(null);
 
-  const fetchAdvocates = async (search?: string, specialties?: string[]) => {
+  const fetchAdvocates = async (
+    search?: string,
+    specialties?: string[],
+    page: number = 1
+  ) => {
     setIsLoading(true);
     setError(null);
 
@@ -28,8 +44,10 @@ export default function Home() {
         specialties.forEach((s) => params.append("specialty", s));
       }
 
+      params.set("page", String(page));
+
       const queryString = params.toString();
-      const url = queryString ? `/api/advocates?${queryString}` : "/api/advocates";
+      const url = `/api/advocates?${queryString}`;
 
       const response = await fetch(url);
 
@@ -39,6 +57,8 @@ export default function Home() {
 
       const jsonResponse = await response.json();
       setAdvocates(jsonResponse.data);
+      setPagination(jsonResponse.pagination);
+      setCurrentPage(page);
     } catch (err) {
       const message = err instanceof Error ? err.message : "An error occurred";
       setError(message);
@@ -58,12 +78,19 @@ export default function Home() {
 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    fetchAdvocates(searchTerm || undefined, selectedSpecialties);
+    setCurrentPage(1);
+    fetchAdvocates(searchTerm || undefined, selectedSpecialties, 1);
   };
 
   const onSpecialtyChange = (specialties: string[]) => {
     setSelectedSpecialties(specialties);
-    fetchAdvocates(searchTerm || undefined, specialties);
+    setCurrentPage(1);
+    fetchAdvocates(searchTerm || undefined, specialties, 1);
+  };
+
+  const onPageChange = (page: number) => {
+    fetchAdvocates(searchTerm || undefined, selectedSpecialties, page);
+    window.scrollTo({ top: 400, behavior: "smooth" });
   };
 
   return (
@@ -160,7 +187,7 @@ export default function Home() {
                   </span>
                 ) : (
                   <>
-                    {advocates.length} Advocate{advocates.length !== 1 && "s"}
+                    {pagination?.total || 0} Advocate{pagination?.total !== 1 && "s"}
                     {selectedSpecialties.length > 0 && (
                       <span className="ml-2 text-sm font-normal text-gray-500">
                         matching your criteria
@@ -169,6 +196,11 @@ export default function Home() {
                   </>
                 )}
               </h2>
+              {pagination && pagination.totalPages > 1 && (
+                <span className="text-sm text-gray-500">
+                  Page {currentPage} of {pagination.totalPages}
+                </span>
+              )}
             </div>
 
             {error && (
@@ -193,6 +225,17 @@ export default function Home() {
             )}
 
             <AdvocateGrid advocates={advocates} isLoading={isLoading} />
+
+            {pagination && pagination.totalPages > 1 && (
+              <div className="mt-8">
+                <Pagination
+                  currentPage={currentPage}
+                  totalPages={pagination.totalPages}
+                  onPageChange={onPageChange}
+                  disabled={isLoading}
+                />
+              </div>
+            )}
           </div>
         </div>
       </main>
