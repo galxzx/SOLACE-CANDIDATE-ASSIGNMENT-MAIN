@@ -7,7 +7,7 @@ interface AdvocateData {
   degree: string;
   specialties: string[];
   yearsOfExperience: number;
-  phoneNumber: number;
+  phoneNumber: string;
 }
 
 interface AdvocateCardProps {
@@ -25,8 +25,8 @@ export default function AdvocateCard({ advocateData }: AdvocateCardProps) {
     phoneNumber,
   } = advocateData;
 
-  const formatPhoneNumber = (phone: number): string => {
-    const phoneStr = phone.toString().padStart(10, "0");
+  const formatPhoneNumber = (phone: string): string => {
+    const phoneStr = phone.padStart(10, "0");
     return `(${phoneStr.slice(0, 3)}) ${phoneStr.slice(3, 6)}-${phoneStr.slice(6)}`;
   };
 

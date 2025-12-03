@@ -5,7 +5,6 @@ import {
   text,
   serial,
   timestamp,
-  bigint,
   primaryKey,
 } from "drizzle-orm/pg-core";
 
@@ -16,7 +15,7 @@ const advocates = pgTable("advocates", {
   city: text("city").notNull(),
   degree: text("degree").notNull(),
   yearsOfExperience: integer("years_of_experience").notNull(),
-  phoneNumber: bigint("phone_number", { mode: "number" }).notNull(),
+  phoneNumber: text("phone_number").notNull(),
   createdAt: timestamp("created_at").default(sql`CURRENT_TIMESTAMP`),
 });
 

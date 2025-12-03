@@ -34,7 +34,7 @@ const advocateData = [
     city: "New York",
     degree: "MD",
     yearsOfExperience: 10,
-    phoneNumber: 5551234567,
+    phoneNumber: "5551234567",
   },
   {
     firstName: "Jane",
@@ -42,7 +42,7 @@ const advocateData = [
     city: "Los Angeles",
     degree: "PhD",
     yearsOfExperience: 8,
-    phoneNumber: 5559876543,
+    phoneNumber: "5559876543",
   },
   {
     firstName: "Alice",
@@ -50,7 +50,7 @@ const advocateData = [
     city: "Chicago",
     degree: "MSW",
     yearsOfExperience: 5,
-    phoneNumber: 5554567890,
+    phoneNumber: "5554567890",
   },
   {
     firstName: "Michael",
@@ -58,7 +58,7 @@ const advocateData = [
     city: "Houston",
     degree: "MD",
     yearsOfExperience: 12,
-    phoneNumber: 5556543210,
+    phoneNumber: "5556543210",
   },
   {
     firstName: "Emily",
@@ -66,7 +66,7 @@ const advocateData = [
     city: "Phoenix",
     degree: "PhD",
     yearsOfExperience: 7,
-    phoneNumber: 5553210987,
+    phoneNumber: "5553210987",
   },
   {
     firstName: "Chris",
@@ -74,7 +74,7 @@ const advocateData = [
     city: "Philadelphia",
     degree: "MSW",
     yearsOfExperience: 9,
-    phoneNumber: 5557890123,
+    phoneNumber: "5557890123",
   },
   {
     firstName: "Jessica",
@@ -82,7 +82,7 @@ const advocateData = [
     city: "San Antonio",
     degree: "MD",
     yearsOfExperience: 11,
-    phoneNumber: 5554561234,
+    phoneNumber: "5554561234",
   },
   {
     firstName: "David",
@@ -90,7 +90,7 @@ const advocateData = [
     city: "San Diego",
     degree: "PhD",
     yearsOfExperience: 6,
-    phoneNumber: 5557896543,
+    phoneNumber: "5557896543",
   },
   {
     firstName: "Laura",
@@ -98,7 +98,7 @@ const advocateData = [
     city: "Dallas",
     degree: "MSW",
     yearsOfExperience: 4,
-    phoneNumber: 5550123456,
+    phoneNumber: "5550123456",
   },
   {
     firstName: "Daniel",
@@ -106,7 +106,7 @@ const advocateData = [
     city: "San Jose",
     degree: "MD",
     yearsOfExperience: 13,
-    phoneNumber: 5553217654,
+    phoneNumber: "5553217654",
   },
   {
     firstName: "Sarah",
@@ -114,7 +114,7 @@ const advocateData = [
     city: "Austin",
     degree: "PhD",
     yearsOfExperience: 10,
-    phoneNumber: 5551238765,
+    phoneNumber: "5551238765",
   },
   {
     firstName: "James",
@@ -122,7 +122,7 @@ const advocateData = [
     city: "Jacksonville",
     degree: "MSW",
     yearsOfExperience: 5,
-    phoneNumber: 5556540987,
+    phoneNumber: "5556540987",
   },
   {
     firstName: "Megan",
@@ -130,7 +130,7 @@ const advocateData = [
     city: "San Francisco",
     degree: "MD",
     yearsOfExperience: 14,
-    phoneNumber: 5559873456,
+    phoneNumber: "5559873456",
   },
   {
     firstName: "Joshua",
@@ -138,7 +138,7 @@ const advocateData = [
     city: "Columbus",
     degree: "PhD",
     yearsOfExperience: 9,
-    phoneNumber: 5556781234,
+    phoneNumber: "5556781234",
   },
   {
     firstName: "Amanda",
@@ -146,7 +146,7 @@ const advocateData = [
     city: "Fort Worth",
     degree: "MSW",
     yearsOfExperience: 3,
-    phoneNumber: 5559872345,
+    phoneNumber: "5559872345",
   },
 ];
 
