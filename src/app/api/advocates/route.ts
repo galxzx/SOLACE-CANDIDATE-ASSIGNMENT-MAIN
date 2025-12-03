@@ -1,4 +1,4 @@
-import { eq, sql, or, ilike, inArray, and, count } from "drizzle-orm";
+import { eq, sql, or, ilike, inArray, and } from "drizzle-orm";
 import { NextRequest } from "next/server";
 import { z } from "zod";
 import db from "../../../db";
@@ -30,6 +30,7 @@ const advocateFields = {
   phoneNumber: advocates.phoneNumber,
   createdAt: advocates.createdAt,
   specialties: sql<string[]>`coalesce(array_agg(${specialties.specialty}) filter (where ${specialties.specialty} is not null), '{}')`,
+  totalCount: sql<number>`count(*) over()`,
 };
 
 export async function GET(request: NextRequest) {
@@ -94,43 +95,28 @@ export async function GET(request: NextRequest) {
       conditions.push(inArray(advocates.id, advocatesWithSelectedSpecialties));
     }
 
-    // Build base query for data
-    const baseQuery = db
+    // Build query with count included via window function
+    let query = db
       .select(advocateFields)
       .from(advocates)
       .leftJoin(advocateSpecialties, eq(advocates.id, advocateSpecialties.advocateId))
-      .leftJoin(specialties, eq(advocateSpecialties.specialtyId, specialties.id));
-
-    // Build count query
-    const countQuery = db
-      .select({ count: count() })
-      .from(advocates);
-
-    let data;
-    let totalCount;
+      .leftJoin(specialties, eq(advocateSpecialties.specialtyId, specialties.id))
+      .$dynamic();
 
     if (conditions.length > 0) {
-      const whereClause = and(...conditions);
-
-      data = await baseQuery
-        .where(whereClause)
-        .groupBy(advocates.id)
-        .limit(limit)
-        .offset(offset);
-
-      const countResult = await countQuery.where(whereClause);
-      totalCount = countResult[0]?.count || 0;
-    } else {
-      data = await baseQuery
-        .groupBy(advocates.id)
-        .limit(limit)
-        .offset(offset);
-
-      const countResult = await countQuery;
-      totalCount = countResult[0]?.count || 0;
+      query = query.where(and(...conditions));
     }
 
+    const results = await query
+      .groupBy(advocates.id)
+      .limit(limit)
+      .offset(offset);
+
+    const totalCount = results[0]?.totalCount ?? 0;
     const totalPages = Math.ceil(totalCount / limit);
+
+    // Remove totalCount from each row before returning
+    const data = results.map(({ totalCount: _, ...rest }) => rest);
 
     return Response.json({
       data,
